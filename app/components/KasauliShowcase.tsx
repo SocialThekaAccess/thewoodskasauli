@@ -5,20 +5,20 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 
 const galleryImages = [
-  { src: '/images/Villas-1.jpeg', title: 'Villa Exterior View', category: 'Villas', type: 'image' },
-  { src: '/images/FRONT-VILLA-v2.jpg', title: 'Front Villa', category: 'Villas', type: 'image' },
-  { src: '/images/Nature.webp', title: 'Natural Beauty', category: 'Nature', type: 'image' },
-  { src: '/images/Wide-Shot.jpeg', title: 'Panoramic View', category: 'Landscape', type: 'image' },
-  { src: '/images/Villas-2.jpeg', title: 'Mountain View Villas', category: 'Villas', type: 'image' },
-  { src: '/videos/The-Woods-Kasauli-01.mp4', title: 'Villa Showcase', category: 'Villas', type: 'video', thumbnailTime: 1.0 },
-  { src: '/images/Villas-3.jpeg', title: 'Evening Villas', category: 'Villas', type: 'image' },
-  { src: '/videos/The-Woods-Kasauli-03.mp4', title: 'Nature Views', category: 'Nature', type: 'video', thumbnailTime: 2.0 },
-  { src: '/images/VIllas-HIgh-Render.webp', title: 'Aerial View', category: 'Villas', type: 'image' },
-  { src: '/images/Wilderness.webp', title: 'Wilderness', category: 'Nature', type: 'image' },
-  { src: '/videos/THE-WOODS-KASAULI-2.mp4', title: 'Property Tour', category: 'Landscape', type: 'video', thumbnailTime: 1.5 },
-  { src: '/images/Serenity.webp', title: 'Serenity', category: 'Nature', type: 'image' },
-  { src: '/images/Landscape-Image-Villas-Low-Res.webp', title: 'Landscape View', category: 'Landscape', type: 'image' },
-  { src: '/images/The-Woods-Kasauli-Image-02.webp', title: 'The Woods', category: 'Villas', type: 'image' },
+  { src: '/images/Villas-1.jpeg', title: 'Villa Exterior View', category: 'Villas', type: 'image' as const },
+  { src: '/images/FRONT-VILLA-v2.jpg', title: 'Front Villa', category: 'Villas', type: 'image' as const },
+  { src: '/images/Nature.webp', title: 'Natural Beauty', category: 'Nature', type: 'image' as const },
+  { src: '/images/Wide-Shot.jpeg', title: 'Panoramic View', category: 'Landscape', type: 'image' as const },
+  { src: '/images/Villas-2.jpeg', title: 'Mountain View Villas', category: 'Villas', type: 'image' as const },
+  { src: '/videos/The-Woods-Kasauli-01.mp4', title: 'Villa Showcase', category: 'Villas', type: 'video' as const, thumbnailTime: 1.0 },
+  { src: '/images/Villas-3.jpeg', title: 'Evening Villas', category: 'Villas', type: 'image' as const },
+  { src: '/videos/The-Woods-Kasauli-03.mp4', title: 'Nature Views', category: 'Nature', type: 'video' as const, thumbnailTime: 2.0 },
+  { src: '/images/VIllas-HIgh-Render.webp', title: 'Aerial View', category: 'Villas', type: 'image' as const },
+  { src: '/images/Wilderness.webp', title: 'Wilderness', category: 'Nature', type: 'image' as const },
+  { src: '/videos/THE-WOODS-KASAULI-2.mp4', title: 'Property Tour', category: 'Landscape', type: 'video' as const, thumbnailTime: 1.5 },
+  { src: '/images/Serenity.webp', title: 'Serenity', category: 'Nature', type: 'image' as const },
+  { src: '/images/Landscape-Image-Villas-Low-Res.webp', title: 'Landscape View', category: 'Landscape', type: 'image' as const },
+  { src: '/images/The-Woods-Kasauli-Image-02.webp', title: 'The Woods', category: 'Villas', type: 'image' as const },
 ];
 
 type GalleryItem = (typeof galleryImages)[number];
@@ -113,8 +113,8 @@ function GalleryCard({
                 console.log('Video metadata loaded:', image.src);
                 // Use custom thumbnail time or default to 1 second
                 const video = e.currentTarget;
-                const thumbnailTime = image.type === 'video' && 'thumbnailTime' in image ? image.thumbnailTime : 1.0;
-                video.currentTime = thumbnailTime;
+                const thumbnailTime = (image.type === 'video' && 'thumbnailTime' in image) ? (image as any).thumbnailTime : 1.0;
+                video.currentTime = thumbnailTime as number;
               }}
               onSeeked={(e) => {
                 // After seeking to 0.2s, pause to show thumbnail
