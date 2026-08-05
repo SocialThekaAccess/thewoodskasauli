@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 const bentoItems = [
   {
@@ -10,30 +10,57 @@ const bentoItems = [
     title: 'Second Floor',
     subtitle: 'Layout',
     gridClass: 'col-span-6 md:col-span-3 row-span-2',
+    type: 'image',
   },
   {
     src: '/images/SitePlans.webp',
     title: 'Site Layout',
     subtitle: '',
     gridClass: 'col-span-6 md:col-span-3 row-span-2',
+    type: 'image',
   },
   {
     src: '/images/GroundFloorPlans.webp',
     title: 'Ground Floor',
     subtitle: 'Layout',
     gridClass: 'col-span-6 md:col-span-3 row-span-2',
+    type: 'image',
   },
   {
     src: '/images/FirstFloorPlans.webp',
     title: 'First Floor',
     subtitle: 'Layout',
     gridClass: 'col-span-6 md:col-span-3 row-span-2',
+    type: 'image',
+  },
+  {
+    src: '/videos/The-Woods-Kasauli-01.mp4',
+    title: 'Villa Showcase',
+    subtitle: 'Video',
+    gridClass: 'col-span-6 md:col-span-2 row-span-1',
+    type: 'video',
+  },
+  {
+    src: '/videos/The-Woods-Kasauli-03.mp4',
+    title: 'Nature Views',
+    subtitle: 'Video',
+    gridClass: 'col-span-6 md:col-span-2 row-span-1',
+    type: 'video',
+  },
+  {
+    src: '/videos/THE-WOODS-KASAULI-2.mp4',
+    title: 'Property Tour',
+    subtitle: 'Video',
+    gridClass: 'col-span-6 md:col-span-2 row-span-1',
+    type: 'video',
   },
 ];
 
 export default function Gallery() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const videoRefs = useRef<{ [key: number]: HTMLVideoElement | null }>({});
+  const playPromises = useRef<{ [key: number]: Promise<void> | null }>({});
 
   return (
     <section className="py-20 bg-[#0a4d3c] relative overflow-hidden">
@@ -61,19 +88,67 @@ export default function Gallery() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
               className={`${item.gridClass} relative group cursor-pointer rounded-2xl overflow-hidden`}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
+              onMouseEnter={() => {
+                setHoveredIndex(index);
+                if (item.type === 'video' && videoRefs.current[index]) {
+                  const video = videoRefs.current[index];
+                  if (video) {
+                    const promise = video.play();
+                    if (promise !== undefined) {
+                      playPromises.current[index] = promise;
+                      promise.catch((error) => {
+                        // Ignore the error if it's just an AbortError
+                        if (error.name !== 'AbortError') {
+                          console.error('Video play error:', error);
+                        }
+                      });
+                    }
+                  }
+                }
+              }}
+              onMouseLeave={() => {
+                setHoveredIndex(null);
+                if (item.type === 'video' && videoRefs.current[index]) {
+                  const video = videoRefs.current[index];
+                  if (video && playPromises.current[index]) {
+                    playPromises.current[index]?.then(() => {
+                      video.pause();
+                      video.currentTime = 0;
+                    }).catch(() => {
+                      // Ignore errors
+                    });
+                  }
+                }
+              }}
               onClick={() => setSelectedImage(index)}
             >
-              {/* Background Image */}
+              {/* Background Image or Video */}
               <div className="absolute inset-0">
-                <Image
-                  src={item.src}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+                {item.type === 'video' ? (
+                  <video
+                    ref={(el) => {
+                      if (el) {
+                        videoRefs.current[index] = el;
+                        el.load();
+                      }
+                    }}
+                    src={item.src}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    style={{ backgroundColor: 'transparent' }}
+                  />
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                )}
                 
                 {/* Dark Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
@@ -107,7 +182,7 @@ export default function Gallery() {
                   )}
                 </motion.div>
 
-                {/* Grid Icon Indicator */}
+                {/* Icon Indicator */}
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{
@@ -117,12 +192,20 @@ export default function Gallery() {
                   transition={{ duration: 0.3 }}
                   className="absolute bottom-6 right-6"
                 >
-                  <div className="w-16 h-16 border-2 border-white/60 rounded-lg grid grid-cols-2 gap-1 p-2">
-                    <div className="bg-white/60 rounded-sm"></div>
-                    <div className="bg-white/60 rounded-sm"></div>
-                    <div className="bg-white/60 rounded-sm"></div>
-                    <div className="bg-white/60 rounded-sm"></div>
-                  </div>
+                  {item.type === 'video' ? (
+                    <div className="w-16 h-16 bg-white/20 backdrop-blur-sm border-2 border-white/60 rounded-full flex items-center justify-center">
+                      <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  ) : (
+                    <div className="w-16 h-16 border-2 border-white/60 rounded-lg grid grid-cols-2 gap-1 p-2">
+                      <div className="bg-white/60 rounded-sm"></div>
+                      <div className="bg-white/60 rounded-sm"></div>
+                      <div className="bg-white/60 rounded-sm"></div>
+                      <div className="bg-white/60 rounded-sm"></div>
+                    </div>
+                  )}
                 </motion.div>
               </div>
 
@@ -231,7 +314,7 @@ export default function Gallery() {
                 </motion.button>
               )}
 
-              {/* Image Container */}
+              {/* Media Container */}
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -241,12 +324,22 @@ export default function Gallery() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
-                  <Image
-                    src={bentoItems[selectedImage].src}
-                    alt={bentoItems[selectedImage].title}
-                    fill
-                    className="object-contain"
-                  />
+                  {bentoItems[selectedImage].type === 'video' ? (
+                    <video
+                      src={bentoItems[selectedImage].src}
+                      className="w-full h-full object-contain"
+                      controls
+                      autoPlay
+                      loop
+                    />
+                  ) : (
+                    <Image
+                      src={bentoItems[selectedImage].src}
+                      alt={bentoItems[selectedImage].title}
+                      fill
+                      className="object-contain"
+                    />
+                  )}
                 </div>
                 
                 {/* Image Info */}
