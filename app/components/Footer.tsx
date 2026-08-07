@@ -17,7 +17,9 @@ export default function Footer() {
             <FaEnvelope className="text-3xl mb-4" />
             <h3 className="text-xl font-semibold mb-2">Email</h3>
             <a
-              href="mailto:info.thewoodskasauli@gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=info.thewoodskasauli@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition"
             >
               info.thewoodskasauli@gmail.com

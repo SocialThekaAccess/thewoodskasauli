@@ -31,6 +31,15 @@ const locations = [
 ];
 
 export default function Location() {
+  const handleDownloadBrochure = () => {
+    const link = document.createElement('a');
+    link.href = '/images/The-Wood-Kasauli-Design.pdf';
+    link.download = 'The-Woods-Kasauli-Brochure.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <section className="py-20 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -110,6 +119,10 @@ export default function Location() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              const contactSection = document.getElementById('contact');
+              contactSection?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gray-900 to-gray-800 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden group"
           >
             <span className="relative z-10">Schedule Your Site Visit Today</span>
@@ -121,8 +134,22 @@ export default function Location() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto px-8 py-4 bg-white text-gray-900 font-semibold rounded-full border-2 border-gray-900 hover:bg-gray-50 transition-all duration-300 shadow-md hover:shadow-lg"
+            onClick={handleDownloadBrochure}
+            className="w-full sm:w-auto px-8 py-4 bg-white text-gray-900 font-semibold rounded-full border-2 border-gray-900 hover:bg-gray-50 transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 group"
           >
+            <svg
+              className="w-5 h-5 group-hover:translate-y-1 transition-transform"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
             Download Brochure
           </motion.button>
         </motion.div>
