@@ -1,54 +1,83 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Contact from '../components/Contact';
+import Navbar from '@/app/components/Navbar';
+import Footer from '@/app/components/Footer';
+import Contact from '@/app/components/Contact';
+
+const villaTypes = [
+  {
+    bhk: '2 BHK',
+    title: '2 BHK Luxury Villas',
+    tag: 'Ideal Holiday Home',
+    description: 'Perfect for couples, small families, and holiday homes.',
+    highlights: [
+      'Spacious Living & Dining Area',
+      'Modern Kitchen',
+      'Premium Bedrooms',
+      'Scenic Balconies',
+      'Private Parking',
+      'Beautiful Natural Surroundings',
+    ],
+    image: '/images/Villas-1.jpeg',
+  },
+  {
+    bhk: '4 BHK',
+    title: '4 BHK Luxury Villas',
+    tag: 'Family Living',
+    description: 'Designed for larger families with generous living spaces.',
+    highlights: [
+      'Four Spacious Bedrooms',
+      'Premium Interior Finishes',
+      'Large Living & Family Areas',
+      'Modern Kitchen',
+      'Private Outdoor Spaces',
+      'Panoramic Hill Views',
+    ],
+    image: '/images/Villas-2.jpeg',
+  },
+  {
+    bhk: '5 BHK',
+    title: '5 BHK Luxury Villas',
+    tag: 'Signature Residence',
+    description: 'Exclusive residences redefining upscale mountain living.',
+    highlights: [
+      'Five Premium Bedrooms',
+      'Luxury Living Spaces',
+      'Designer Interiors',
+      'Large Balconies & Terraces',
+      'Premium Specifications',
+      'Stunning Valley Views',
+    ],
+    image: '/images/Villas-3.jpeg',
+  },
+];
+
+type Villa = (typeof villaTypes)[number];
 
 export default function VillasPage() {
-  const villaTypes = [
-    {
-      title: '2 BHK Luxury Villas',
-      description: 'Perfect for couples, small families, and holiday homes.',
-      highlights: [
-        'Spacious Living & Dining Area',
-        'Modern Kitchen',
-        'Premium Bedrooms',
-        'Scenic Balconies',
-        'Private Parking',
-        'Beautiful Natural Surroundings',
-      ],
-      image: '/images/Villas-1.jpeg',
-    },
-    {
-      title: '4 BHK Luxury Villas',
-      description: 'Designed for larger families with generous living spaces.',
-      highlights: [
-        'Four Spacious Bedrooms',
-        'Premium Interior Finishes',
-        'Large Living & Family Areas',
-        'Modern Kitchen',
-        'Private Outdoor Spaces',
-        'Panoramic Hill Views',
-      ],
-      image: '/images/Villas-2.jpeg',
-    },
-    {
-      title: '5 BHK Luxury Villas',
-      description: 'Exclusive residences redefining upscale mountain living.',
-      highlights: [
-        'Five Premium Bedrooms',
-        'Luxury Living Spaces',
-        'Designer Interiors',
-        'Large Balconies & Terraces',
-        'Premium Specifications',
-        'Stunning Valley Views',
-      ],
-      image: '/images/Villas-3.jpeg',
-    },
-  ];
+  const [preview, setPreview] = useState<Villa | null>(null);
+
+  // Set page metadata for SEO
+  useEffect(() => {
+    document.title = 'Luxury Villas in Kasauli | The Woods Kasauli - 2, 4 & 5 BHK';
+  }, []);
+
+  // Popup khula ho to Escape se band ho aur peeche ka page scroll na kare
+  useEffect(() => {
+    if (!preview) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPreview(null);
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [preview]);
 
   const amenities = [
     'Landscaped Green Spaces',
@@ -135,8 +164,10 @@ export default function VillasPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <Link
-                href="#contact"
+              <button
+                onClick={() => {
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 className="inline-flex items-center px-8 py-4 bg-white text-emerald-900 font-semibold rounded-full hover:bg-emerald-50 transition-all duration-300 shadow-lg hover:shadow-xl group"
               >
                 Explore Villas
@@ -148,7 +179,7 @@ export default function VillasPage() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
-              </Link>
+              </button>
             </motion.div>
           </div>
         </section>
@@ -215,61 +246,82 @@ export default function VillasPage() {
               </p>
             </motion.div>
 
-            <div className="space-y-20">
+            <div className="space-y-12">
               {villaTypes.map((villa, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
+                <motion.article
+                  key={villa.bhk}
+                  initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1 }}
+                  transition={{ duration: 0.7 }}
                   viewport={{ once: true }}
-                  className={`flex flex-col ${
+                  className={`flex flex-col overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-xl transition-shadow duration-500 hover:shadow-2xl ${
                     index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  } gap-12 items-center`}
+                  }`}
                 >
                   {/* Image */}
-                  <div className="w-full lg:w-1/2">
-                    <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-xl group">
-                      <Image
-                        src={villa.image}
-                        alt={villa.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreview(villa)}
+                    aria-label={`${villa.title} ki photo badi karke dekhein`}
+                    className="group relative min-h-[320px] w-full cursor-zoom-in overflow-hidden lg:min-h-[520px] lg:w-1/2"
+                  >
+                    <Image
+                      src={villa.image}
+                      alt={villa.title}
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-900 shadow">
+                      {villa.tag}
+                    </span>
+                    <span className="absolute bottom-5 left-5 text-4xl font-bold text-white drop-shadow">
+                      {villa.bhk}
+                    </span>
+                    <span className="absolute bottom-5 right-5 rounded-full border border-white/60 bg-black/30 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm">
+                      View Photo
+                    </span>
+                  </button>
 
                   {/* Content */}
-                  <div className="w-full lg:w-1/2">
-                    <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{villa.title}</h3>
-                    <p className="text-lg text-gray-600 mb-6">{villa.description}</p>
+                  <div className="flex w-full flex-col justify-center p-6 sm:p-10 lg:w-1/2">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-emerald-600">
+                      The Woods Kasauli
+                    </p>
+                    <h3 className="mb-3 text-3xl font-bold text-gray-900 sm:text-4xl">{villa.title}</h3>
+                    <p className="mb-6 text-lg text-gray-600">{villa.description}</p>
 
-                    <div className="bg-emerald-50 rounded-2xl p-6">
-                      <h4 className="text-xl font-semibold text-emerald-900 mb-4">Highlights</h4>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {villa.highlights.map((highlight, idx) => (
-                          <li key={idx} className="flex items-start">
-                            <svg
-                              className="w-5 h-5 text-emerald-600 mt-0.5 mr-2 flex-shrink-0"
-                              fill="currentColor"
-                              viewBox="0 0 20 20"
-                            >
-                              <path
-                                fillRule="evenodd"
-                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                clipRule="evenodd"
-                              />
-                            </svg>
-                            <span className="text-gray-700">{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <ul className="mb-8 grid grid-cols-1 gap-3 border-y border-emerald-100 py-6 sm:grid-cols-2">
+                      {villa.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2 text-gray-700">
+                          <span aria-hidden="true" className="font-bold text-emerald-600">✓</span>
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <a
+                        href="https://wa.me/917901855951?text=Hi,%20I%20am%20interested%20in%20booking%20a%20villa%20at%20The%20Woods%20Kasauli.%20Please%20share%20more%20details."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full bg-emerald-900 px-7 py-4 text-center font-semibold text-white shadow-lg transition-colors hover:bg-emerald-700"
+                      >
+                        Contact for Bookings →
+                      </a>
+                      <a
+                        href="tel:+917901855951"
+                        className="rounded-full border-2 border-emerald-900 px-7 py-4 text-center font-semibold text-emerald-900 transition-colors hover:bg-emerald-50"
+                      >
+                        Schedule a Visit
+                      </a>
                     </div>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </div>
+
           </div>
         </section>
 
@@ -438,8 +490,8 @@ export default function VillasPage() {
                 lifestyle. With the increasing demand for luxury homes in Kasauli, these villas offer excellent
                 long-term value, making them an ideal choice for homeowners and investors alike.
               </p>
-              <Link
-                href="#contact"
+              <a
+                href="tel:+917901855951"
                 className="inline-flex items-center px-8 py-4 bg-emerald-900 text-white font-semibold rounded-full hover:bg-emerald-800 transition-all duration-300 shadow-lg hover:shadow-xl group"
               >
                 Schedule a Visit
@@ -451,7 +503,7 @@ export default function VillasPage() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
-              </Link>
+              </a>
             </motion.div>
           </div>
         </section>
@@ -488,11 +540,49 @@ export default function VillasPage() {
         </section>
 
         {/* Contact Section */}
-        <div id="contact">
+        <div id="contact" className="scroll-mt-24">
           <Contact />
         </div>
       </main>
       <Footer />
+
+      {/* Photo popup */}
+      <AnimatePresence>
+        {preview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreview(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={preview.title}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4"
+          >
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setPreview(null)}
+              className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 font-semibold text-gray-900"
+            >
+              ✕ Close
+            </button>
+            <div className="relative h-[70vh] w-full max-w-6xl">
+              <Image src={preview.image} alt={preview.title} fill sizes="100vw" className="object-contain" />
+            </div>
+            <p className="mt-4 text-center text-xl font-semibold text-white">{preview.title}</p>
+            <a
+              href="https://wa.me/917901855951?text=Hi,%20I%20am%20interested%20in%20The%20Woods%20Kasauli%20villas.%20Please%20share%20pricing%20and%20availability."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setPreview(null)}
+              className="mt-4 rounded-full bg-emerald-600 px-7 py-3 font-semibold text-white hover:bg-emerald-500"
+            >
+              Contact for Bookings
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

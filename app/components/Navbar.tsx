@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar() {
@@ -11,17 +11,13 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Check if scrolled past hero section (adjust threshold as needed)
       setIsScrolled(window.scrollY > 100);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const menuItems = [
-    { name: 'Villas', href: '/villas' },
-  ];
+  const menuItems = [{ name: 'Villas', href: '/villas' }];
 
   const handleDownloadBrochure = () => {
     const link = document.createElement('a');
@@ -34,10 +30,13 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50">
+      <nav
+        className={`fixed top-0 w-full z-50 transition-colors duration-500 ${
+          isScrolled && !isMenuOpen ? 'bg-white/90 backdrop-blur-md shadow-sm' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-24">
-            {/* Logo - changes based on scroll */}
             <Link href="/" className="flex items-center relative z-50">
               <Image
                 src="/images/logo.webp"
@@ -45,17 +44,16 @@ export default function Navbar() {
                 width={280}
                 height={90}
                 className={`h-20 w-auto drop-shadow-lg transition-all duration-300 ${
-                  isScrolled ? '' : 'invert'
+                  isScrolled && !isMenuOpen ? '' : 'invert'
                 }`}
               />
             </Link>
 
-            {/* Transparent Classy Hamburger Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`p-4 rounded-full backdrop-blur-xl transition-all duration-700 relative z-50 border ${
-                isScrolled 
-                  ? 'bg-white/10 hover:bg-white/20 border-gray-900/20 hover:border-gray-900/40' 
+                isScrolled
+                  ? 'bg-white/10 hover:bg-white/20 border-gray-900/20 hover:border-gray-900/40'
                   : 'bg-white/5 hover:bg-white/10 border-white/20 hover:border-white/40'
               }`}
               aria-label="Toggle menu"
@@ -63,24 +61,18 @@ export default function Navbar() {
               <div className="w-6 h-6 flex flex-col justify-center items-center">
                 <span
                   className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
-                    isScrolled ? 'bg-gray-800' : 'bg-white'
-                  } ${
-                    isMenuOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'
-                  }`}
+                    isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
+                  } ${isMenuOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'}`}
                 />
                 <span
                   className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
-                    isScrolled ? 'bg-gray-800' : 'bg-white'
-                  } ${
-                    isMenuOpen ? 'opacity-0' : 'opacity-100'
-                  }`}
+                    isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
+                  } ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}
                 />
                 <span
                   className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
-                    isScrolled ? 'bg-gray-800' : 'bg-white'
-                  } ${
-                    isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'
-                  }`}
+                    isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
+                  } ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`}
                 />
               </div>
             </button>
@@ -88,7 +80,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Fullscreen Menu Overlay - Slow Motion */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -104,7 +95,7 @@ export default function Navbar() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.43, 0.13, 0.23, 0.96] }}
-              className="flex flex-col items-center space-y-8"
+              className="flex flex-col items-center space-y-5 max-h-screen overflow-y-auto py-24"
               onClick={(e) => e.stopPropagation()}
             >
               {menuItems.map((item, index) => (
@@ -112,31 +103,22 @@ export default function Navbar() {
                   key={item.name}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ 
-                    duration: 0.8, 
-                    delay: 0.3 + index * 0.2,
-                    ease: [0.43, 0.13, 0.23, 0.96]
-                  }}
+                  transition={{ duration: 0.8, delay: 0.2 + index * 0.08, ease: [0.43, 0.13, 0.23, 0.96] }}
                 >
                   <Link
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-4xl md:text-5xl font-bold text-white hover:text-emerald-200 transition-colors duration-500"
+                    className="text-3xl md:text-4xl font-bold text-white hover:text-emerald-200 transition-colors duration-500"
                   >
                     {item.name}
                   </Link>
                 </motion.div>
               ))}
 
-              {/* Download Brochure Button */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: 0.5,
-                  ease: [0.43, 0.13, 0.23, 0.96]
-                }}
+                transition={{ duration: 0.8, delay: 0.5, ease: [0.43, 0.13, 0.23, 0.96] }}
                 className="pt-8"
               >
                 <button
@@ -164,7 +146,6 @@ export default function Navbar() {
               </motion.div>
             </motion.div>
 
-            {/* Decorative Elements */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
