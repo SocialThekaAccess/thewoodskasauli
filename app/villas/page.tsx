@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
 import Contact from '@/app/components/Contact';
@@ -58,6 +57,60 @@ const villaTypes = [
 
 type Villa = (typeof villaTypes)[number];
 
+const amenities = [
+  'RERA Approved Project',
+  'Landscaped Green Spaces',
+  'Secure Gated Community',
+  '24×7 Security',
+  'Dedicated Parking',
+  'Walking Trails',
+  "Children's Play Area",
+  'Modern Infrastructure',
+  'Peaceful Hill Environment',
+  'Excellent Connectivity',
+  'Premium Construction Quality',
+];
+
+const reasons = [
+  'RERA Approved - Safe & Legally Compliant',
+  'Prime location in Kasauli',
+  'Exclusive collection of luxury villas',
+  'Premium construction quality',
+  'Spacious layouts with modern architecture',
+  'Peaceful and pollution-free surroundings',
+  'Excellent investment opportunity',
+  'Scenic mountain and valley views',
+  'Perfect for holiday homes and permanent living',
+  'Well-planned community with premium amenities',
+];
+
+const faqs = [
+  {
+    question: 'Which villa configurations are available at The Woods Kasauli?',
+    answer: 'We offer beautifully designed 2 BHK, 4 BHK, and 5 BHK luxury villas to suit different lifestyle needs.',
+  },
+  {
+    question: 'Are the villas suitable for holiday homes?',
+    answer: 'Yes. Our villas are ideal for holiday homes, weekend retreats, retirement living, and permanent residences.',
+  },
+  {
+    question: 'What amenities are available?',
+    answer: 'Residents enjoy landscaped gardens, secure gated living, parking, modern infrastructure, walking areas, and a peaceful natural environment.',
+  },
+  {
+    question: 'Why invest in villas in Kasauli?',
+    answer: 'Kasauli is one of the most preferred hill destinations in North India, known for its pleasant climate, scenic beauty, and growing demand for premium residential properties.',
+  },
+];
+
+const badgePath =
+  'M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z';
+
+const checkPath =
+  'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
+
+const arrowPath = 'M17 8l4 4m0 0l-4 4m4-4H3';
+
 export default function VillasPage() {
   const [preview, setPreview] = useState<Villa | null>(null);
 
@@ -78,52 +131,6 @@ export default function VillasPage() {
       window.removeEventListener('keydown', onKey);
     };
   }, [preview]);
-
-  const amenities = [
-    'RERA Approved Project',
-    'Landscaped Green Spaces',
-    'Secure Gated Community',
-    '24×7 Security',
-    'Dedicated Parking',
-    'Walking Trails',
-    "Children's Play Area",
-    'Modern Infrastructure',
-    'Peaceful Hill Environment',
-    'Excellent Connectivity',
-    'Premium Construction Quality',
-  ];
-
-  const reasons = [
-    'RERA Approved - Safe & Legally Compliant',
-    'Prime location in Kasauli',
-    'Exclusive collection of luxury villas',
-    'Premium construction quality',
-    'Spacious layouts with modern architecture',
-    'Peaceful and pollution-free surroundings',
-    'Excellent investment opportunity',
-    'Scenic mountain and valley views',
-    'Perfect for holiday homes and permanent living',
-    'Well-planned community with premium amenities',
-  ];
-
-  const faqs = [
-    {
-      question: 'Which villa configurations are available at The Woods Kasauli?',
-      answer: 'We offer beautifully designed 2 BHK, 4 BHK, and 5 BHK luxury villas to suit different lifestyle needs.',
-    },
-    {
-      question: 'Are the villas suitable for holiday homes?',
-      answer: 'Yes. Our villas are ideal for holiday homes, weekend retreats, retirement living, and permanent residences.',
-    },
-    {
-      question: 'What amenities are available?',
-      answer: 'Residents enjoy landscaped gardens, secure gated living, parking, modern infrastructure, walking areas, and a peaceful natural environment.',
-    },
-    {
-      question: 'Why invest in villas in Kasauli?',
-      answer: 'Kasauli is one of the most preferred hill destinations in North India, known for its pleasant climate, scenic beauty, and growing demand for premium residential properties.',
-    },
-  ];
 
   return (
     <>
@@ -169,7 +176,7 @@ export default function VillasPage() {
             >
               <span className="inline-flex items-center px-6 py-3 bg-white text-emerald-900 font-bold rounded-full shadow-lg">
                 <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  <path fillRule="evenodd" d={badgePath} clipRule="evenodd" />
                 </svg>
                 RERA APPROVED
               </span>
@@ -187,13 +194,8 @@ export default function VillasPage() {
                 className="inline-flex items-center px-8 py-4 bg-white text-emerald-900 font-semibold rounded-full hover:bg-emerald-50 transition-all duration-300 shadow-lg hover:shadow-xl group"
               >
                 Explore Villas
-                <svg
-                  className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={arrowPath} />
                 </svg>
               </button>
             </motion.div>
@@ -225,19 +227,21 @@ export default function VillasPage() {
               </p>
             </motion.div>
 
-            {/* Feature Image */}
+            {/* Feature Image - mobile par poori photo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl"
+              className="relative overflow-hidden rounded-2xl shadow-2xl sm:rounded-3xl lg:h-[500px]"
             >
               <Image
                 src="/images/Landscape-Image-Villas-Low-Res.webp"
                 alt="The Woods Kasauli Villas"
-                fill
-                className="object-cover"
+                width={0}
+                height={0}
+                sizes="100vw"
+                className="block h-auto w-full lg:h-full lg:object-cover"
                 quality={90}
                 priority
               />
@@ -281,28 +285,30 @@ export default function VillasPage() {
                     type="button"
                     onClick={() => setPreview(villa)}
                     aria-label={`${villa.title} ki photo badi karke dekhein`}
-                    className="group relative min-h-[320px] w-full cursor-zoom-in overflow-hidden lg:min-h-[520px] lg:w-1/2"
+                    className="group relative block w-full shrink-0 cursor-zoom-in overflow-hidden lg:min-h-[520px] lg:w-1/2"
                   >
+                    {/* Mobile: poori photo | Desktop: box ko cover kare */}
                     <Image
                       src={villa.image}
                       alt={villa.title}
-                      fill
+                      width={0}
+                      height={0}
                       sizes="(min-width: 1024px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="block h-auto w-full transition-transform duration-700 group-hover:scale-105 lg:absolute lg:inset-0 lg:h-full lg:object-cover"
                       quality={90}
                       priority={index === 0}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-900 shadow">
+                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-900 shadow sm:left-5 sm:top-5 sm:px-4 sm:py-2 sm:text-sm">
                       {villa.tag}
                     </span>
-                    <span className="absolute right-5 top-5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-lg">
+                    <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white shadow-lg sm:right-5 sm:top-5 sm:px-4 sm:py-2 sm:text-xs">
                       RERA APPROVED
                     </span>
-                    <span className="absolute bottom-5 left-5 text-4xl font-bold text-white drop-shadow">
+                    <span className="absolute bottom-3 left-3 text-2xl font-bold text-white drop-shadow sm:bottom-5 sm:left-5 sm:text-4xl">
                       {villa.bhk}
                     </span>
-                    <span className="absolute bottom-5 right-5 rounded-full border border-white/60 bg-black/30 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm">
+                    <span className="absolute bottom-3 right-3 rounded-full border border-white/60 bg-black/30 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm sm:bottom-5 sm:right-5 sm:px-4 sm:py-2 sm:text-sm">
                       View Photo
                     </span>
                   </button>
@@ -344,7 +350,6 @@ export default function VillasPage() {
                 </motion.article>
               ))}
             </div>
-
           </div>
         </section>
 
@@ -373,7 +378,7 @@ export default function VillasPage() {
             >
               {amenities.map((amenity, index) => (
                 <motion.div
-                  key={index}
+                  key={amenity}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -382,16 +387,8 @@ export default function VillasPage() {
                 >
                   <div className="flex items-center">
                     <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                      <svg
-                        className="w-5 h-5 text-emerald-600"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                          clipRule="evenodd"
-                        />
+                      <svg className="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d={checkPath} clipRule="evenodd" />
                       </svg>
                     </div>
                     <p className="text-gray-800 font-medium">{amenity}</p>
@@ -432,7 +429,7 @@ export default function VillasPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {reasons.map((reason, index) => (
                 <motion.div
-                  key={index}
+                  key={reason}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -441,11 +438,7 @@ export default function VillasPage() {
                 >
                   <div className="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
                     <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
+                      <path fillRule="evenodd" d={checkPath} clipRule="evenodd" />
                     </svg>
                   </div>
                   <p className="text-emerald-50">{reason}</p>
@@ -477,18 +470,21 @@ export default function VillasPage() {
                 </p>
               </motion.div>
 
+              {/* Location Image - mobile par poori photo */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
-                className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl"
+                className="relative overflow-hidden rounded-2xl shadow-2xl lg:h-[500px]"
               >
                 <Image
                   src="/images/Wide-Shot.jpeg"
                   alt="Kasauli Location"
-                  fill
-                  className="object-cover"
+                  width={0}
+                  height={0}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="block h-auto w-full lg:h-full lg:object-cover"
                   quality={90}
                 />
               </motion.div>
@@ -511,7 +507,7 @@ export default function VillasPage() {
               </h2>
               <div className="flex items-center justify-center gap-2 mb-6">
                 <svg className="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  <path fillRule="evenodd" d={badgePath} clipRule="evenodd" />
                 </svg>
                 <span className="text-2xl font-bold text-emerald-900">RERA APPROVED PROJECT</span>
               </div>
@@ -525,13 +521,8 @@ export default function VillasPage() {
                 className="inline-flex items-center px-8 py-4 bg-emerald-900 text-white font-semibold rounded-full hover:bg-emerald-800 transition-all duration-300 shadow-lg hover:shadow-xl group"
               >
                 Schedule a Visit
-                <svg
-                  className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={arrowPath} />
                 </svg>
               </a>
             </motion.div>
@@ -554,7 +545,7 @@ export default function VillasPage() {
             <div className="space-y-6">
               {faqs.map((faq, index) => (
                 <motion.div
-                  key={index}
+                  key={faq.question}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -593,7 +584,7 @@ export default function VillasPage() {
               type="button"
               autoFocus
               onClick={() => setPreview(null)}
-              className="absolute right-5 top-5 rounded-full bg-white px-4 py-2 font-semibold text-gray-900"
+              className="absolute right-5 top-5 z-10 rounded-full bg-white px-4 py-2 font-semibold text-gray-900"
             >
               ✕ Close
             </button>
