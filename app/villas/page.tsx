@@ -80,6 +80,7 @@ export default function VillasPage() {
   }, [preview]);
 
   const amenities = [
+    'RERA Approved Project',
     'Landscaped Green Spaces',
     'Secure Gated Community',
     '24×7 Security',
@@ -93,6 +94,7 @@ export default function VillasPage() {
   ];
 
   const reasons = [
+    'RERA Approved - Safe & Legally Compliant',
     'Prime location in Kasauli',
     'Exclusive collection of luxury villas',
     'Premium construction quality',
@@ -154,10 +156,24 @@ export default function VillasPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl sm:text-2xl lg:text-3xl text-emerald-100 mb-8 max-w-4xl mx-auto"
+              className="text-xl sm:text-2xl lg:text-3xl text-emerald-100 mb-4 max-w-4xl mx-auto"
             >
               Experience Premium Living at The Woods Kasauli
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex items-center justify-center gap-3 mb-8"
+            >
+              <span className="inline-flex items-center px-6 py-3 bg-white text-emerald-900 font-bold rounded-full shadow-lg">
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                RERA APPROVED
+              </span>
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -275,6 +291,9 @@ export default function VillasPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-900 shadow">
                       {villa.tag}
+                    </span>
+                    <span className="absolute right-5 top-5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-lg">
+                      RERA APPROVED
                     </span>
                     <span className="absolute bottom-5 left-5 text-4xl font-bold text-white drop-shadow">
                       {villa.bhk}
@@ -485,6 +504,12 @@ export default function VillasPage() {
               <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
                 Invest in Luxury Villas in Kasauli
               </h2>
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <svg className="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="text-2xl font-bold text-emerald-900">RERA APPROVED PROJECT</span>
+              </div>
               <p className="text-xl text-gray-700 leading-relaxed mb-8">
                 Owning a villa at The Woods Kasauli is more than purchasing a property—it's investing in a premium
                 lifestyle. With the increasing demand for luxury homes in Kasauli, these villas offer excellent
