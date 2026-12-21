@@ -36,41 +36,42 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-24">
+          <div className="flex justify-between items-center h-16 sm:h-20 md:h-24">
             <Link href="/" className="flex items-center relative z-50">
               <Image
                 src="/images/logo.webp"
                 alt="The Woods Kasauli"
                 width={280}
                 height={90}
-                className={`h-20 w-auto drop-shadow-lg transition-all duration-300 ${
+                className={`h-14 sm:h-16 md:h-20 w-auto drop-shadow-lg transition-all duration-300 ${
                   isScrolled && !isMenuOpen ? '' : 'invert'
                 }`}
+                priority
               />
             </Link>
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`p-4 rounded-full backdrop-blur-xl transition-all duration-700 relative z-50 border ${
+              className={`p-3 sm:p-4 rounded-full backdrop-blur-xl transition-all duration-700 relative z-50 border ${
                 isScrolled
                   ? 'bg-white/10 hover:bg-white/20 border-gray-900/20 hover:border-gray-900/40'
                   : 'bg-white/5 hover:bg-white/10 border-white/20 hover:border-white/40'
               }`}
               aria-label="Toggle menu"
             >
-              <div className="w-6 h-6 flex flex-col justify-center items-center">
+              <div className="w-5 h-5 sm:w-6 sm:h-6 flex flex-col justify-center items-center">
                 <span
-                  className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
+                  className={`block h-0.5 w-5 sm:w-6 rounded-full transition-all duration-700 ${
                     isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
                   } ${isMenuOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'}`}
                 />
                 <span
-                  className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
+                  className={`block h-0.5 w-5 sm:w-6 rounded-full transition-all duration-700 ${
                     isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
                   } ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}
                 />
                 <span
-                  className={`block h-0.5 w-6 rounded-full transition-all duration-700 ${
+                  className={`block h-0.5 w-5 sm:w-6 rounded-full transition-all duration-700 ${
                     isScrolled && !isMenuOpen ? 'bg-gray-800' : 'bg-white'
                   } ${isMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`}
                 />

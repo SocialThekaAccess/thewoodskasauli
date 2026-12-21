@@ -226,25 +226,25 @@ function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className={`font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-tight drop-shadow-2xl`}
+          className={`font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight drop-shadow-2xl px-4`}
         >
           Wake up above<br />
           <span className="text-amber-200">the pines</span>
         </motion.h1>
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-6 max-w-xl text-lg text-white/85">
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-6 max-w-xl text-base sm:text-lg text-white/85 px-4">
           Ten luxury 4BHK villas in the heart of Kasauli. Own your home in the hills.
         </motion.p>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-10 flex flex-col sm:flex-row gap-4">
-          <a href="#stay" className="px-8 py-4 rounded-full bg-amber-300 text-gray-900 font-semibold hover:bg-amber-200 transition">Explore the villas</a>
-          <a href="#contact" className="px-8 py-4 rounded-full border border-white/50 text-white font-semibold backdrop-blur-sm hover:bg-white/10 transition">Plan a site visit</a>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 px-4">
+          <a href="#stay" className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base rounded-full bg-amber-300 text-gray-900 font-semibold hover:bg-amber-200 transition text-center">Explore the villas</a>
+          <a href="#contact" className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base rounded-full border border-white/50 text-white font-semibold backdrop-blur-sm hover:bg-white/10 transition text-center">Plan a site visit</a>
         </motion.div>
       </motion.div>
 
-      <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 max-w-5xl w-full mx-auto px-4 pb-10 gap-y-6 text-center">
+      <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 max-w-5xl w-full mx-auto px-4 pb-8 sm:pb-10 gap-y-4 sm:gap-y-6 text-center">
         {stats.map(([value, label]) => (
           <div key={label} className="md:border-l border-white/20">
-            <p className={`font-bold text-3xl text-white`}>{value}</p>
-            <p className="text-xs uppercase tracking-widest text-white/60 mt-1">{label}</p>
+            <p className={`font-bold text-2xl sm:text-3xl text-white`}>{value}</p>
+            <p className="text-[10px] sm:text-xs uppercase tracking-widest text-white/60 mt-1 px-2">{label}</p>
           </div>
         ))}
       </div>
@@ -262,20 +262,20 @@ const places = [
 
 function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 py-20 bg-white">
+    <section id="experience" className="scroll-mt-24 py-16 sm:py-20 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-4">Places to Visit Near Your Villa</h2>
-        <p className="text-lg text-gray-600 text-center mb-12">Walks, viewpoints and day trips around The Woods Kasauli</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 text-center mb-3 sm:mb-4">Places to Visit Near Your Villa</h2>
+        <p className="text-base sm:text-lg text-gray-600 text-center mb-8 sm:mb-12 px-4">Walks, viewpoints and day trips around The Woods Kasauli</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
           {places.map((place) => (
             <article key={place.name} className="rounded-2xl overflow-hidden bg-white border border-gray-200 shadow-lg">
               <div className="relative aspect-[4/3] bg-gray-100">
                 <Image src={place.image} alt={place.name} fill sizes="(max-width: 640px) 100vw, 500px" className="object-cover" />
               </div>
-              <div className="p-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold mb-3">{place.tag}</span>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{place.name}</h3>
-                <p className="text-gray-600">{place.text}</p>
+              <div className="p-5 sm:p-6">
+                <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold mb-2 sm:mb-3">{place.tag}</span>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{place.name}</h3>
+                <p className="text-sm sm:text-base text-gray-600">{place.text}</p>
               </div>
             </article>
           ))}
@@ -297,30 +297,30 @@ function VillaStay() {
   const floor = floors[active];
 
   return (
-    <section id="stay" className="py-24 bg-[#f6f1e7]">
+    <section id="stay" className="py-16 sm:py-20 md:py-24 bg-[#f6f1e7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className={`font-bold text-4xl md:text-6xl text-gray-900 text-center mb-10`}>Step inside <span className="text-emerald-800">your villa</span></h2>
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <h2 className={`font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-gray-900 text-center mb-8 sm:mb-10 px-4`}>Step inside <span className="text-emerald-800">your villa</span></h2>
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 px-2">
           {floors.map((f, i) => (
-            <button key={f.name} onClick={() => setActive(i)} aria-pressed={i === active} className={`px-6 py-3 rounded-full text-sm font-semibold transition ${i === active ? 'bg-emerald-900 text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-emerald-50'}`}>
+            <button key={f.name} onClick={() => setActive(i)} aria-pressed={i === active} className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition ${i === active ? 'bg-emerald-900 text-white shadow-lg' : 'bg-white text-gray-700 hover:bg-emerald-50'}`}>
               {f.name}
             </button>
           ))}
         </div>
-        <motion.div key={floor.name} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="grid lg:grid-cols-2 gap-10 items-center">
-          <div className="relative h-[360px] md:h-[520px] bg-white rounded-3xl shadow-xl">
-            <Image src={floor.image} alt={`${floor.name} plan`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6" />
+        <motion.div key={floor.name} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="grid lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 items-center">
+          <div className="relative h-[300px] sm:h-[360px] md:h-[520px] bg-white rounded-2xl sm:rounded-3xl shadow-xl">
+            <Image src={floor.image} alt={`${floor.name} plan`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-4 sm:p-6" />
           </div>
-          <div>
-            <h3 className={`font-bold text-3xl md:text-4xl text-gray-900 mb-6`}>{floor.heading}</h3>
-            <ul className="space-y-4">
+          <div className="px-2 sm:px-0">
+            <h3 className={`font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-4 sm:mb-6`}>{floor.heading}</h3>
+            <ul className="space-y-3 sm:space-y-4">
               {floor.items.map((item) => (
-                <li key={item} className="flex items-center gap-4 text-lg text-gray-700 border-b border-gray-300/60 pb-4">
-                  <TreePine className="w-5 h-5 text-emerald-700" /> {item}
+                <li key={item} className="flex items-center gap-3 sm:gap-4 text-base sm:text-lg text-gray-700 border-b border-gray-300/60 pb-3 sm:pb-4">
+                  <TreePine className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 flex-shrink-0" /> {item}
                 </li>
               ))}
             </ul>
-            <a href="#contact" className="inline-block mt-8 px-8 py-4 rounded-full bg-gray-900 text-white font-semibold hover:bg-emerald-900 transition">Ask for price and availability</a>
+            <a href="#contact" className="inline-block mt-6 sm:mt-8 px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base rounded-full bg-gray-900 text-white font-semibold hover:bg-emerald-900 transition">Ask for price and availability</a>
           </div>
         </motion.div>
       </div>
@@ -346,9 +346,9 @@ function Features() {
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-12 mb-12 sm:mb-16">
           {features.map((feature, index) => (
             <motion.div
               key={index}
@@ -356,27 +356,27 @@ function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
               viewport={{ once: true }}
-              className="text-center"
+              className="text-center px-2"
             >
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">{feature.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">{feature.title}</h3>
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{feature.description}</p>
             </motion.div>
           ))}
         </div>
 
-        <div className="flex justify-center mb-16">
+        <div className="flex justify-center mb-12 sm:mb-16">
           <button 
             onClick={() => { window.location.href = 'tel:+917901855951'; }}
-            className="bg-gray-900 text-white px-8 py-3 rounded-full hover:bg-gray-800 transition flex items-center gap-2"
+            className="bg-gray-900 text-white px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-full hover:bg-gray-800 transition flex items-center gap-2"
           >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
               <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
             </svg>
             Book A Call
           </button>
         </div>
 
-        <div className="relative w-full h-[600px] rounded-2xl overflow-hidden">
+        <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] rounded-xl sm:rounded-2xl overflow-hidden">
           <Image src="/images/The-Woods-Kasauli-Image-02.webp" alt="The Woods Kasauli" fill className="object-cover" />
         </div>
       </div>
@@ -708,8 +708,8 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
-      <a href={whatsappLink('Hello, I would like to know more about The Woods Kasauli.')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition">
-        <FaWhatsapp className="text-3xl" />
+      <a href={whatsappLink('Hello, I would like to know more about The Woods Kasauli.')} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition active:scale-95">
+        <FaWhatsapp className="text-2xl sm:text-3xl" />
       </a>
     </>
   );
