@@ -270,7 +270,7 @@ function Experience() {
           {places.map((place) => (
             <article key={place.name} className="rounded-2xl overflow-hidden bg-white border border-gray-200 shadow-lg">
               <div className="relative aspect-[4/3] bg-gray-100">
-                <Image src={place.image} alt={place.name} fill sizes="(max-width: 640px) 100vw, 500px" className="object-cover" />
+                <Image src={place.image} alt={place.name} fill sizes="(max-width: 640px) 100vw, 500px" className="object-cover" quality={85} loading="lazy" />
               </div>
               <div className="p-5 sm:p-6">
                 <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold mb-2 sm:mb-3">{place.tag}</span>
@@ -309,7 +309,7 @@ function VillaStay() {
         </div>
         <motion.div key={floor.name} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="grid lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 items-center">
           <div className="relative h-[300px] sm:h-[360px] md:h-[520px] bg-white rounded-2xl sm:rounded-3xl shadow-xl">
-            <Image src={floor.image} alt={`${floor.name} plan`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-4 sm:p-6" />
+            <Image src={floor.image} alt={`${floor.name} plan`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-4 sm:p-6" quality={90} priority={active === 0} />
           </div>
           <div className="px-2 sm:px-0">
             <h3 className={`font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-4 sm:mb-6`}>{floor.heading}</h3>
@@ -377,7 +377,7 @@ function Features() {
         </div>
 
         <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] rounded-xl sm:rounded-2xl overflow-hidden">
-          <Image src="/images/The-Woods-Kasauli-Image-02.webp" alt="The Woods Kasauli" fill className="object-cover" />
+          <Image src="/images/The-Woods-Kasauli-Image-02.webp" alt="The Woods Kasauli" fill className="object-cover" quality={90} loading="lazy" />
         </div>
       </div>
     </section>
@@ -445,7 +445,7 @@ function GalleryCard({ image, index, onOpen }: { image: GalleryItem; index: numb
               style={{ backgroundColor: '#2d3748' }}
             />
           ) : (
-            <Image src={image.src} alt={image.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" onError={() => setHasError(true)} />
+            <Image src={image.src} alt={image.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" onError={() => setHasError(true)} quality={85} loading={index < 6 ? "eager" : "lazy"} />
           )}
         </div>
 
@@ -749,7 +749,7 @@ function Architecture() {
           viewport={{ once: true }}
           className="relative w-full h-[600px] rounded-3xl overflow-hidden mb-20 shadow-2xl"
         >
-          <Image src="/images/Landscape-Image-Villas-Low-Res.webp" alt="Villas Landscape" fill className="object-cover" />
+          <Image src="/images/Landscape-Image-Villas-Low-Res.webp" alt="Villas Landscape" fill className="object-cover" quality={90} priority />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         </motion.div>
 
@@ -775,7 +775,7 @@ function Architecture() {
               >
                 <div className="bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-500 aspect-[3/4]">
                   <div className="relative w-full h-3/4 bg-white/10">
-                    <Image src={plan.image} alt={plan.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-contain p-4 transition-transform duration-700 group-hover:scale-110" />
+                    <Image src={plan.image} alt={plan.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-contain p-4 transition-transform duration-700 group-hover:scale-110" quality={85} loading="lazy" />
                     <motion.div
                       initial={false}
                       animate={{ opacity: hoveredIndex === index ? 1 : 0 }}
@@ -945,7 +945,7 @@ function Amenities() {
                   className="relative group"
                 >
                   <div className="relative w-full h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl">
-                    <Image src={amenity.image} alt={amenity.name} fill sizes="(max-width: 768px) 90vw, 600px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <Image src={amenity.image} alt={amenity.name} fill sizes="(max-width: 768px) 90vw, 600px" className="object-cover transition-transform duration-700 group-hover:scale-110" quality={90} loading={index < 2 ? "eager" : "lazy"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
                       <motion.div
@@ -1035,7 +1035,7 @@ function Excellence() {
             viewport={{ once: true }}
             className="relative h-[420px] lg:h-[640px] rounded-2xl overflow-hidden shadow-2xl lg:sticky lg:top-24"
           >
-            <Image src="/images/FRONT-FINAL-SHOT.png" alt="Excellence Under Construction" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" priority />
+            <Image src="/images/FRONT-FINAL-SHOT.png" alt="Excellence Under Construction" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" priority quality={90} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
           </motion.div>
 

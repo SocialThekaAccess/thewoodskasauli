@@ -238,6 +238,8 @@ export default function VillasPage() {
                 alt="The Woods Kasauli Villas"
                 fill
                 className="object-cover"
+                quality={90}
+                priority
               />
             </motion.div>
           </div>
@@ -287,6 +289,8 @@ export default function VillasPage() {
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      quality={90}
+                      priority={index === 0}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-emerald-900 shadow">
@@ -485,6 +489,7 @@ export default function VillasPage() {
                   alt="Kasauli Location"
                   fill
                   className="object-cover"
+                  quality={90}
                 />
               </motion.div>
             </div>
@@ -593,7 +598,7 @@ export default function VillasPage() {
               ✕ Close
             </button>
             <div className="relative h-[70vh] w-full max-w-6xl">
-              <Image src={preview.image} alt={preview.title} fill sizes="100vw" className="object-contain" />
+              <Image src={preview.image} alt={preview.title} fill sizes="100vw" className="object-contain" quality={95} priority />
             </div>
             <p className="mt-4 text-center text-xl font-semibold text-white">{preview.title}</p>
             <a
