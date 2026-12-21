@@ -391,12 +391,12 @@ const galleryImages = [
   { src: '/images/Nature.webp', title: 'Natural Beauty', category: 'Nature', type: 'image' as const },
   { src: '/images/Wide-Shot.jpeg', title: 'Panoramic View', category: 'Landscape', type: 'image' as const },
   { src: '/images/Villas-2.jpeg', title: 'Mountain View Villas', category: 'Villas', type: 'image' as const },
-  { src: '/videos/The-Woods-Kasauli-01.mp4', title: 'Villa Showcase', category: 'Villas', type: 'video' as const, thumbnailTime: 1.0 },
+  { src: '/videos/The-Woods-Kasauli-01.mp4', title: 'Villa Showcase', category: 'Villas', type: 'video' as const, thumbnailTime: 1.0, poster: '/images/Wide-Shot.jpeg' },
   { src: '/images/Villas-3.jpeg', title: 'Evening Villas', category: 'Villas', type: 'image' as const },
-  { src: '/videos/The-Woods-Kasauli-03.mp4', title: 'Nature Views', category: 'Nature', type: 'video' as const, thumbnailTime: 2.0 },
+  { src: '/videos/The-Woods-Kasauli-03.mp4', title: 'Nature Views', category: 'Nature', type: 'video' as const, thumbnailTime: 2.0, poster: '/images/Nature.webp' },
   { src: '/images/VIllas-HIgh-Render.webp', title: 'Aerial View', category: 'Villas', type: 'image' as const },
   { src: '/images/Wilderness.webp', title: 'Wilderness', category: 'Nature', type: 'image' as const },
-  { src: '/videos/THE-WOODS-KASAULI-2.mp4', title: 'Property Tour', category: 'Landscape', type: 'video' as const, thumbnailTime: 1.5 },
+  { src: '/videos/THE-WOODS-KASAULI-2.mp4', title: 'Property Tour', category: 'Landscape', type: 'video' as const, thumbnailTime: 1.5, poster: '/images/Landscape-Image-Villas-Low-Res.webp' },
   { src: '/images/Serenity.webp', title: 'Serenity', category: 'Nature', type: 'image' as const },
   { src: '/images/Landscape-Image-Villas-Low-Res.webp', title: 'Landscape View', category: 'Landscape', type: 'image' as const },
   { src: '/images/The-Woods-Kasauli-Image-02.webp', title: 'The Woods', category: 'Villas', type: 'image' as const },
@@ -408,39 +408,11 @@ function GalleryCard({ image, index, onOpen }: { image: GalleryItem; index: numb
   const [isHovered, setIsHovered] = useState(false);
   const [hasError, setHasError] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const playPromiseRef = useRef<Promise<void> | null>(null);
 
-  const handleEnter = () => {
-    setIsHovered(true);
-    const video = videoRef.current;
-    if (image.type === 'video' && video) {
-      if (video.readyState >= 3) {
-        const p = video.play();
-        if (p !== undefined) {
-          playPromiseRef.current = p;
-          p.catch((err) => { if (err.name !== 'AbortError') console.error('Video play error:', err); });
-        }
-      } else {
-        const playWhenReady = () => {
-          video.play().catch((err) => { if (err.name !== 'AbortError') console.error('Video play error:', err); });
-        };
-        video.addEventListener('canplay', playWhenReady, { once: true });
-      }
-    }
-  };
-
-  const handleLeave = () => {
-    setIsHovered(false);
-    const video = videoRef.current;
-    if (image.type === 'video' && video) {
-      const finish = () => { video.pause(); video.currentTime = 0; };
-      if (playPromiseRef.current) {
-        playPromiseRef.current.then(finish).catch(() => {});
-      } else {
-        finish();
-      }
-    }
-  };
+  // Video apne aap chalti rahe (hover ki zaroorat nahi)
+  useEffect(() => {
+    videoRef.current?.play().catch((err) => console.log('Video autoplay prevented:', err));
+  }, []);
 
   return (
     <motion.div
@@ -448,8 +420,8 @@ function GalleryCard({ image, index, onOpen }: { image: GalleryItem; index: numb
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
       className="relative group cursor-pointer break-inside-avoid mb-4"
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onClick={onOpen}
     >
       <div className="relative w-full overflow-hidden rounded-xl shadow-lg bg-slate-200">
@@ -462,19 +434,15 @@ function GalleryCard({ image, index, onOpen }: { image: GalleryItem; index: numb
             <video
               ref={videoRef}
               src={image.src}
+              poster={(image as any).poster || '/images/Wide-Shot.jpeg'}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               onError={(e) => { console.error('Video load error:', image.src, e); setHasError(true); }}
-              onLoadedMetadata={(e) => {
-                const video = e.currentTarget;
-                const thumbnailTime = (image.type === 'video' && 'thumbnailTime' in image) ? (image as any).thumbnailTime : 1.0;
-                video.currentTime = thumbnailTime as number;
-              }}
-              onSeeked={(e) => { e.currentTarget.pause(); }}
-              style={{ backgroundColor: '#1a1a1a' }}
+              style={{ backgroundColor: '#2d3748' }}
             />
           ) : (
             <Image src={image.src} alt={image.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-110" onError={() => setHasError(true)} />
